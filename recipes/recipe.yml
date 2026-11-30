@@ -1,42 +1,35 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-# image will be published to ghcr.io/<user>/<name>
+# Published to ghcr.io/custom-distro/fedoraos
 name: fedoraos
 description: Fedora-based Linux that runs your Windows apps.
-base-image: ghcr.io/ublue-os/bazzite # the base image to build on top of (FROM) and the version tag to use
-image-version: stable # You can pin to a specific version of Fedora as well
+base-image: ghcr.io/ublue-os/bazzite # KDE Plasma, gaming-ready (Steam + Proton included)
+image-version: stable # follows Bazzite stable, which tracks the current Fedora release
 
-# module configuration, executed in order
-# you can include multiple instances of the same module
 modules:
+  # Copy files/system/* into the image root (/usr/share/fedoraos, configs, ...)
   - type: files
     files:
       - source: system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+        destination: /
 
+  # Tools the fedoraos-compat backend needs
   - type: dnf
-    repos:
-      copr:
-        - atim/starship
     install:
       packages:
-        - micro
-        - starship
-    remove:
-      packages:
-        # example: removing firefox (in favor of the flatpak)
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
-        - firefox
-        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        - wine # runs Windows apps (Streamer.bot, ...)
+        - winetricks # installs .NET, fonts, DLLs into Wine prefixes
+        - python3-pyyaml # recipe parsing in fedoraos-compat
 
+  # Native Linux apps that are hard to set up by hand: pre-installed for every user
   - type: default-flatpaks
     configurations:
-      - notify: true # Send notification after install/uninstall is finished (true/false)
+      - notify: true
         scope: system
-        # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
-          - org.mozilla.firefox
-          - org.gnome.Loupe
-      - scope: user # Also add Flathub user repo, but no user packages
+        install:
+          - com.obsproject.Studio # OBS Studio (official Flatpak)
+          - com.heroicgameslauncher.hgl # Epic / GOG / Amazon games
+      - scope: user # also add the Flathub user remote
 
-  - type: signing # this sets up the proper policy & signing files for signed images to work fully
+  # Signing policy so users can rebase to the signed image
+  - type: signing
