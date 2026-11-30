@@ -12,9 +12,12 @@ fedoraOS is a Fedora Atomic–based Linux OS, built with BlueBuild, that runs a 
 - Target: v0.1 in 12 weeks (roadmap in `docs/PROJECT_PLAN.md` §8)
 
 ## Team and ownership
-- **Samrat**: backend + OS image → `compat/`, `recipes/`, `files/`, CI, app recipes, VM testing
-- **Friend**: frontend + branding → `frontend/`, Plasma branding
-- **Shared**: `docs/api.md` (needs both approvals), `docs/PROJECT_PLAN.md`
+- Team: **Samrat** (@samratadityakpd) and **Mukul** (@imukool).
+- **Code owners**: both of us own the whole repo (`.github/CODEOWNERS` is `* @samratadityakpd @imukool`).
+- **Focus** (who usually does the work, not who owns it):
+  - **Samrat**: backend + OS image → `compat/`, `recipes/`, `files/`, CI, app recipes, VM testing
+  - **Mukul**: frontend + branding → `frontend/`, Plasma branding
+  - **Shared**: `docs/api.md` (needs both approvals), `docs/PROJECT_PLAN.md`
 
 ## Decided (don't re-open without asking)
 - Fedora Atomic + BlueBuild (not Arch + archiso)
