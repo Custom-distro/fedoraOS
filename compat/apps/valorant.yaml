@@ -1,0 +1,4 @@
+id: valorant
+name: Valorant
+support: unsupported
+reason: "Kernel anti-cheat (Riot Vanguard) cannot run under Wine/Proton."

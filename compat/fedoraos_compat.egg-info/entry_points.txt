@@ -1,0 +1,2 @@
+[console_scripts]
+fedoraos-compat = fedoraos_compat.cli:main

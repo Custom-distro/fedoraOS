@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: fedoraos-compat
+Version: 0.1.0
+Summary: Install and run Windows apps on fedoraOS using per-app recipes
+Requires-Python: >=3.11
+Requires-Dist: PyYAML>=6
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: ruff>=0.5; extra == "dev"
