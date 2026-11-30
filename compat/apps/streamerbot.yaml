@@ -1,0 +1,15 @@
+# Draft — fill in the real values from your manual test (docs/notes/streamerbot.md).
+id: streamerbot
+name: Streamer.bot
+support: works
+runner: wine
+runner_version: default
+prefix_arch: win64
+winetricks: [dotnet48, corefonts]   # confirm the .NET version Streamer.bot needs
+download:
+  url: https://example.com/streamerbot.zip   # TODO: real download URL
+  type: zip
+  # sha256: TODO
+executable: "Streamer.bot.exe"
+env: {}
+notes: "Needs .NET Framework in the prefix."

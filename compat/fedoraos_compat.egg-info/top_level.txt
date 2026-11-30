@@ -1,0 +1,1 @@
+fedoraos_compat
